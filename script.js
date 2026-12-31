@@ -1,80 +1,121 @@
-// =========================
+// =================================
 // VALMATY STUDIO
-// MAIN JAVASCRIPT
-// =========================
+// MAIN INTERACTIONS
+// =================================
 
 
-// 1. МОБИЛЬНОЕ МЕНЮ
+// 1. MOBILE MENU
 
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navigation) {
 
-    const isOpen = navigation.classList.toggle("open");
+    menuToggle.addEventListener("click", () => {
 
-    menuToggle.classList.toggle("active");
+        const isOpen = navigation.classList.toggle("open");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.classList.toggle("active");
 
-});
-
-
-// Закрытие меню после нажатия на ссылку
-
-const navigationLinks = navigation.querySelectorAll("a");
-
-navigationLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navigation.classList.remove("open");
-        menuToggle.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
     });
 
-});
+
+    navigation.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navigation.classList.remove("open");
+
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+}
 
 
-// 2. АНИМАЦИЯ ПОЯВЛЕНИЯ ЭЛЕМЕНТОВ
+// 2. SCROLL ANIMATIONS
 
 const revealElements = document.querySelectorAll(".reveal");
 
-const observer = new IntersectionObserver((entries, observer) => {
+if ("IntersectionObserver" in window) {
 
-    entries.forEach(entry => {
+    const observer = new IntersectionObserver((entries, observer) => {
 
-        if (entry.isIntersecting) {
+        entries.forEach(entry => {
 
-            entry.target.classList.add("visible");
+            if (entry.isIntersecting) {
 
-            observer.unobserve(entry.target);
+                entry.target.classList.add("visible");
 
-        }
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
 
     });
 
-}, {
-    threshold: 0.12
-});
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
 
 
-revealElements.forEach(element => {
-
-    observer.observe(element);
-
-});
-
-
-// 3. АВТОМАТИЧЕСКИЙ ГОД В ПОДВАЛЕ
+// 3. AUTOMATIC YEAR
 
 const currentYear = document.getElementById("currentYear");
 
-currentYear.textContent = new Date().getFullYear();
+if (currentYear) {
+
+    currentYear.textContent = new Date().getFullYear();
+
+}
 
 
-// 4. ПРОВЕРКА ЗАГРУЗКИ
+// 4. PROJECT LINKS
 
-console.log("VALMATY STUDIO LOADED!");
+document.querySelectorAll("a.project-card").forEach(card => {
+
+    card.addEventListener("click", event => {
+
+        const destination = card.getAttribute("href");
+
+        if (!destination) {
+
+            event.preventDefault();
+
+            return;
+
+        }
+
+        console.log("Opening project:", destination);
+
+    });
+
+});
+
+
+// 5. PAGE LOADED
+
+console.log("VALMATY STUDIO LOADED SUCCESSFULLY!");
+console.log("Projects: NOIR BARBER CLUB, MIRA VISUAL PORTFOLIO");
